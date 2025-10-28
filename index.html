@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Manager</title>
+</head>
+<body>
+  <h1>Employees</h1>
+  <ul id="employee-list"></ul>
+
+  <h3>Add Employee</h3>
+  <input id="name" placeholder="Name">
+  <input id="role" placeholder="Role">
+  <button onclick="addEmployee()">Add</button>
+
+  <script>
+    const API_URL = "http://localhost:4000/employees";
+
+    async function loadEmployees() {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      document.getElementById("employee-list").innerHTML =
+        data.map(e => `<li>${e.name} – ${e.role}</li>`).join("");
+    }
+
+    async function addEmployee() {
+      const name = document.getElementById("name").value;
+      const role = document.getElementById("role").value;
+      await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, role })
+      });
+      loadEmployees();
+    }
+
+    loadEmployees();
+  </script>
+</body>
+</html>
